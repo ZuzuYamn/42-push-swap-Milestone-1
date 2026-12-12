@@ -6,7 +6,7 @@
 /*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 19:50:32 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/12 15:09:19 by jyammine         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:29:03 by jyammine         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ enum e_loc
 	BOT_B
 };
 
-typedef struct s_input
+typedef struct s_stack
 {
 	int				*data;
 	int				capacity;
@@ -103,5 +103,11 @@ typedef struct s_plan
 	int				mode;
 	int				cost;
 }	t_plan;
+
+int					stack_at(t_stack *stack, int i);
+int					stack_pop_front(t_stack *stack);
+int					stack_pop_back(t_stack *stack);
+void				stack_rotate(t_stack *stack);
+void				stack_reverse_rotate(t_stack *stack);
 
 #endif
