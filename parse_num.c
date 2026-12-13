@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_num.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:51 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 12:18:52 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/13 13:19:00 by jyammine         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,24 @@ int	read_number(const char **cursor, int *out)
 	if (res < INT_MIN || res > INT_MAX)
 		return (0);
 	return (digits > 0 && (**cursor == '\0' || is_space(**cursor)));
+}
+
+int	parse_string(const char *str, t_input *input)
+{
+	int			value;
+	int			found;
+
+	found = 0;
+	while (*str)
+	{
+		while(is_space(*str))
+			str++;
+		if (!*str)
+			break ;
+		if (!read_number(&str, &value))
+			return (0);
+		input->values[input->count++] = value;
+		found = 1;
+	}
+	return (found);
 }

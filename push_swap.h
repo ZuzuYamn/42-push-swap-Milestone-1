@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 19:50:32 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/13 12:40:43 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/13 13:04:37 by jyammine         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,7 +161,7 @@ int					is_sorted(t_stack *stack);
 int					find_pos(t_stack *stack, int value);
 void				rotate_to_top(t_ps *ps, int on_a, int pos);
 int					rotation_cost(t_stack *stack, int value);
-void				sort_select(t_ps *ps)
+void				sort_select(t_ps *ps);
 
 static void			sort_three(t_ps *ps);
 void				sort_small(t_ps *ps);
