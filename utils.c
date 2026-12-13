@@ -14,7 +14,7 @@
 
 void	fatal_error(t_ps *ps)
 {
-	put_str(2, "Error\n");
+	ft_putsr(2, "Error\n");
 	ps_free(ps);
 	exit(1);
 }
