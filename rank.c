@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:41:28 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/13 13:51:08 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/13 15:17:03 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	rank_of(int *sorted, int count, int value)
 	int	mid;
 
 	low = 0;
-	high = count
+	high = count;
 	if (sorted == NULL || count < 2)
 		return (0);
 	while (low < high)
