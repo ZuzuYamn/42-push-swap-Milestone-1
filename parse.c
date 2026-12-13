@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:54 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 12:04:48 by jyammine         ###   ########.fr       */
+/*   Updated: 2026/12/13 12:13:33 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,10 @@ static int	is_flag(const char *arg)
 
 static int	set_strategy(t_input *input, int strategy)
 {
-	if (input->strategy != 0)
+	if (input->strategy_set != 0)
 		return (0);
-	input->strategy = strategy;
+	input->mode = strategy;
+	input->strategy_set = 1;
 	return (1);
 }
 
