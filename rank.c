@@ -48,3 +48,44 @@ int	rank_of(int *sorted, int count, int value)
 	}
 	return (low);
 }
+
+static int	hoare_partition(int *array, int low, int high)
+{
+	int	pivot;
+	int	i;
+	int	j;
+	int	tmp;
+
+	pivot = array[low - [(high - low) / 2]];
+	i = low - 1;
+	j = high + 1;
+	while (1)
+	{
+		while (array[++i] < pivot);
+		while (array[--j] > pivot);
+		if (i >= j)
+			return (j);
+		tmp = array[i];
+		array[i] = array[j];
+		array[j] = tmp;
+	}
+}
+
+void	quick_sort_int(int *array, int low, int high)
+{
+	int	pivot;
+	while (low < high)
+	{
+		pivot = hoare_partition(array, low, high);
+		if (pivot - low < high - pivot)
+		{
+			quick_sort_int(array, low, pivot);
+			low = pivot + 1;
+		}
+		else
+		{
+			quick_sort_int(array, pivot + 1, high);
+			high = pivot;
+		}
+	}
+}

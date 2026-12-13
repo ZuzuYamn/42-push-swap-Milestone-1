@@ -118,10 +118,10 @@ Writes: `rank.c`. Works on a copy of the values.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `static int hoare_partition(int *array, int low, int high)` | Splits `array[low..high]` around a middle value. | `int`: the index where the array was split. |
-| `void quick_sort_int(int *array, int low, int high)` | Sorts an int array in place. Recurses on the smaller side first, so the recursion depth stays O(log n). | void. |
-| `int has_duplicate(int *sorted, int count)` | Checks neighbours in the sorted copy. Equal neighbours mean a repeated value. | `int`: 1 if a duplicate exists, 0 otherwise. |
-| `int rank_of(int *sorted, int count, int value)` | Binary search: finds the position of `value` in the sorted copy. That position is its rank. | `int`: the rank, between 0 and count-1. |
+| J `static int hoare_partition(int *array, int low, int high)` | Splits `array[low..high]` around a middle value. | `int`: the index where the array was split. |
+| J `void quick_sort_int(int *array, int low, int high)` | Sorts an int array in place. Recurses on the smaller side first, so the recursion depth stays O(log n). | void. |
+| P `int has_duplicate(int *sorted, int count)` | Checks neighbours in the sorted copy. Equal neighbours mean a repeated value. | `int`: 1 if a duplicate exists, 0 otherwise. |
+| P `int rank_of(int *sorted, int count, int value)` | Binary search: finds the position of `value` in the sorted copy. That position is its rank. | `int`: the rank, between 0 and count-1. |
 
 ---
 
@@ -131,10 +131,10 @@ Writes: `init.c`, `main.c`. Uses `t_ps`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `static void init_fields(t_ps *ps, t_input *input)` | Sets all fields to a known start: empty stacks, empty history, `count = n`, `pairs = n(n-1)/2`, copies the mode and bench flags. | void. |
-| `static void fill_stack(t_ps *ps, t_input *input, int *sorted)` | Converts each input value to its rank and pushes it into a, in input order, so the first number is on top. | void. |
-| `int ps_init(t_ps *ps, t_input *input)` | Runs the whole setup: copies and sorts the values, rejects duplicates, creates the stacks, fills a, counts inversions. | `int`: 1 on success, 0 on failure (allocation, duplicate, or inversion count failed). |
-| `void ps_free(t_ps *ps)` | Frees both stacks and the history. | void. |
+| J `static void init_fields(t_ps *ps, t_input *input)` | Sets all fields to a known start: empty stacks, empty history, `count = n`, `pairs = n(n-1)/2`, copies the mode and bench flags. | void. |
+| J `static void fill_stack(t_ps *ps, t_input *input, int *sorted)` | Converts each input value to its rank and pushes it into a, in input order, so the first number is on top. | void. |
+| P `int ps_init(t_ps *ps, t_input *input)` | Runs the whole setup: copies and sorts the values, rejects duplicates, creates the stacks, fills a, counts inversions. | `int`: 1 on success, 0 on failure (allocation, duplicate, or inversion count failed). |
+| P `void ps_free(t_ps *ps)` | Frees both stacks and the history. | void. |
 | `int main(int argc, char **argv)` | Runs parse, init, solve, print, and bench in order, then frees everything. | `int`: 0 on success, 1 on error. |
 
 ---
@@ -145,8 +145,8 @@ Writes: `output.c`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `static void write_all(const char *buf, size_t len)` | Calls `write` until every byte is out, because one `write` can write fewer bytes than asked. | void. |
-| `void print_ops(t_ps *ps)` | Builds the whole output in one buffer, one operation per line, then writes it once. | void. Prints nothing if the history is empty. |
+| P `static void write_all(const char *buf, size_t len)` | Calls `write` until every byte is out, because one `write` can write fewer bytes than asked. | void. |
+| P `void print_ops(t_ps *ps)` | Builds the whole output in one buffer, one operation per line, then writes it once. | void. Prints nothing if the history is empty. |
 
 ---
 
@@ -156,9 +156,9 @@ Writes: `disorder.c`. Uses the Fenwick tree.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `static void fenwick_add(int *tree, int size, int i)` | Adds 1 at position `i`, moving up the tree in steps of the lowest set bit. | void. |
-| `static int fenwick_sum(int *tree, int i)` | Counts how many values are at positions up to `i`. | `int`: the prefix count. |
-| `long count_inversions(t_stack *stack)` | For each element, counts the earlier elements larger than it, using the tree. | `long`: the total inversions, or -1 if the allocation fails. |
+| J `static void fenwick_add(int *tree, int size, int i)` | Adds 1 at position `i`, moving up the tree in steps of the lowest set bit. | void. |
+| J `static int fenwick_sum(int *tree, int i)` | Counts how many values are at positions up to `i`. | `int`: the prefix count. |
+| J `long count_inversions(t_stack *stack)` | For each element, counts the earlier elements larger than it, using the tree. | `long`: the total inversions, or -1 if the allocation fails. |
 
 Disorder is computed in `ps_init` as `inversions / pairs`. The bench report prints it as a percentage.
 
@@ -170,8 +170,8 @@ Writes: `solve.c`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `static int pick_algo(t_ps *ps)` | Flags win: simple gives `A_SELECT`, medium gives `A_CHUNK`, complex gives `A_QUICK`. With `--adaptive`, disorder below 0.2 gives `A_LIS`, below 0.5 gives `A_CHUNK`, otherwise `A_QUICK`. | `int`: one value of `e_algo`. |
-| `void solve(t_ps *ps)` | Records the chosen algorithm in `ps->algo`, returns at once if a is sorted, uses the small sorter for 5 or fewer numbers under `--adaptive`, otherwise runs the chosen sort. | void. |
+| P `static int pick_algo(t_ps *ps)` | Flags win: simple gives `A_SELECT`, medium gives `A_CHUNK`, complex gives `A_QUICK`. With `--adaptive`, disorder below 0.2 gives `A_LIS`, below 0.5 gives `A_CHUNK`, otherwise `A_QUICK`. | `int`: one value of `e_algo`. |
+| P `void solve(t_ps *ps)` | Records the chosen algorithm in `ps->algo`, returns at once if a is sorted, uses the small sorter for 5 or fewer numbers under `--adaptive`, otherwise runs the chosen sort. | void. |
 
 ---
 
@@ -181,11 +181,11 @@ Writes: `sort_select.c`, `helpers.c`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `int is_sorted(t_stack *stack)` | Checks that every element is smaller than the one below it. Used as the loop test. | `int`: 1 if sorted, 0 otherwise. |
-| `int find_pos(t_stack *stack, int value)` | Finds the index of a value (0 is the top). | `int`: the index. If the value is absent, returns `size`. |
-| `void rotate_to_top(t_ps *ps, int on_a, int pos)` | Brings the element at index `pos` to the top of a (if `on_a`) or b, using the shorter direction. | void. |
-| `int rotation_cost(t_stack *stack, int value)` | Counts the rotations `rotate_to_top` would need for `value`. Used to compare options. | `int`: the cost. Only call it for a value that is in the stack, because an absent value returns 0. |
-| `void sort_select(t_ps *ps)` | Repeatedly brings the next value (the rank equal to the current size of b) to the top of a and pushes it onto b. When a is sorted, pushes everything back. | void. |
+| J `int is_sorted(t_stack *stack)` | Checks that every element is smaller than the one below it. Used as the loop test. | `int`: 1 if sorted, 0 otherwise. |
+| J `int find_pos(t_stack *stack, int value)` | Finds the index of a value (0 is the top). | `int`: the index. If the value is absent, returns `size`. |
+| J `void rotate_to_top(t_ps *ps, int on_a, int pos)` | Brings the element at index `pos` to the top of a (if `on_a`) or b, using the shorter direction. | void. |
+| J `int rotation_cost(t_stack *stack, int value)` | Counts the rotations `rotate_to_top` would need for `value`. Used to compare options. | `int`: the cost. Only call it for a value that is in the stack, because an absent value returns 0. |
+| J `void sort_select(t_ps *ps)` | Repeatedly brings the next value (the rank equal to the current size of b) to the top of a and pushes it onto b. When a is sorted, pushes everything back. | void. |
 
 ---
 
@@ -195,8 +195,8 @@ Writes: `sort_small.c`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `static void sort_three(t_ps *ps)` | Sorts exactly three elements at the top of a with a fixed table of cases. | void. |
-| `void sort_small(t_ps *ps)` | For 5 or fewer: pushes the smallest elements to b until three remain, sorts those three, then pushes everything back. | void. |
+| P `static void sort_three(t_ps *ps)` | Sorts exactly three elements at the top of a with a fixed table of cases. | void. |
+| P `void sort_small(t_ps *ps)` | For 5 or fewer: pushes the smallest elements to b until three remain, sorts those three, then pushes everything back. | void. |
 
 ---
 
@@ -206,9 +206,9 @@ Writes: `log.c` (the additions to `log_op`).
 
 | Function | Used for | Returns |
 |---|---|---|
-| `static int inverse_op(int op)` | Returns the operation that undoes `op`: `pa`/`pb`, `ra`/`rra`, `rb`/`rrb`, `rr`/`rrr` pair up. `sa`, `sb`, `ss` undo themselves. | `int`: an `e_op` value. |
-| `static int fuse_ops(int previous, int current)` | Returns the single operation equal to two in a row: `sa`+`sb` gives `ss`, `ra`+`rb` gives `rr`, `rra`+`rrb` gives `rrr`. | `int`: an `e_op` value, or -1 if the pair does not fuse. |
-| `static void log_grow(t_ps *ps)` | Doubles the history buffer when it is full. | void. Calls `fatal_error` if the allocation fails. |
+| J `static int inverse_op(int op)` | Returns the operation that undoes `op`: `pa`/`pb`, `ra`/`rra`, `rb`/`rrb`, `rr`/`rrr` pair up. `sa`, `sb`, `ss` undo themselves. | `int`: an `e_op` value. |
+| J `static int fuse_ops(int previous, int current)` | Returns the single operation equal to two in a row: `sa`+`sb` gives `ss`, `ra`+`rb` gives `rr`, `rra`+`rrb` gives `rrr`. | `int`: an `e_op` value, or -1 if the pair does not fuse. |
+| J `static void log_grow(t_ps *ps)` | Doubles the history buffer when it is full. | void. Calls `fatal_error` if the allocation fails. |
 
 ---
 
@@ -218,12 +218,12 @@ Writes: `sort_chunk.c`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `int int_sqrt(int number)` | Integer square root, rounded down, used for the window size. | `int`: the floor of the square root. |
-| `static int nearest_in_window(t_stack *stack, int limit)` | Finds the cheapest index, from the top or from the bottom, of a value below `limit`. | `int`: the index to rotate to the top. |
-| `static void push_phase(t_ps *ps, int offset)` | Moves values from a to b. Only values below `pushed + offset` are eligible. If the moved value is among the smallest so far, it also rotates b so small values stay low. | void. |
-| `static int second_is_closer(t_ps *ps, int want)` | Checks whether the second largest value in b is cheaper to reach than the largest. | `int`: 1 if yes, 0 otherwise. |
-| `static void pull_phase(t_ps *ps)` | Brings the largest remaining value of b back to a. If `second_is_closer`, it takes the second largest first and then swaps. | void. |
-| `void sort_chunk(t_ps *ps)` | Runs the push phase with a window of about 1.5 times the square root of n, then the pull phase. | void. |
+| P `int int_sqrt(int number)` | Integer square root, rounded down, used for the window size. | `int`: the floor of the square root. |
+| P `static int nearest_in_window(t_stack *stack, int limit)` | Finds the cheapest index, from the top or from the bottom, of a value below `limit`. | `int`: the index to rotate to the top. |
+| P `static void push_phase(t_ps *ps, int offset)` | Moves values from a to b. Only values below `pushed + offset` are eligible. If the moved value is among the smallest so far, it also rotates b so small values stay low. | void. |
+| P `static int second_is_closer(t_ps *ps, int want)` | Checks whether the second largest value in b is cheaper to reach than the largest. | `int`: 1 if yes, 0 otherwise. |
+| P `static void pull_phase(t_ps *ps)` | Brings the largest remaining value of b back to a. If `second_is_closer`, it takes the second largest first and then swaps. | void. |
+| P `void sort_chunk(t_ps *ps)` | Runs the push phase with a window of about 1.5 times the square root of n, then the pull phase. | void. |
 
 ---
 
