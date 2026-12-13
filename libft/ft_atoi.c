@@ -34,7 +34,6 @@ int	ft_atoi(const char *str)
 	return (sum * sign);
 }
 
-
 // #include <stdio.h>
 // #include <stdlib.h>
 // int main () {
