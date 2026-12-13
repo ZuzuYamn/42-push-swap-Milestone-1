@@ -6,7 +6,7 @@
 /*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:58:01 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 13:23:08 by jyammine         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:43:16 by jyammine         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static void	do_push(t_ps *ps, int op)
 	}
 }
 
-static void do_rot(t_ps *ps, int op)
+static void	do_rot(t_ps *ps, int op)
 {
 	if (op == RA || op == RR)
 		stack_rotate(&ps->a);

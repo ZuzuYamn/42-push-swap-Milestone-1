@@ -3,48 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:54 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 12:13:33 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/13 13:46:29 by jyammine         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	is_flag(const char *arg)
-{
-	if (arg[0] == '-' && arg[1] == '-')
-		return (1);
-	return (0);
-}
-
-static int	set_strategy(t_input *input, int strategy)
-{
-	if (input->strategy_set != 0)
-		return (0);
-	input->mode = strategy;
-	input->strategy_set = 1;
-	return (1);
-}
-
-static int	set_flag(t_input *input, const char *str)
-{
-	if (ft_strcmp(str, "--simple") == 0)
-		return (set_strategy(input, M_SIMPLE));
-	if (ft_strcmp(str, "--medium") == 0)
-		return (set_strategy(input, M_MEDIUM));
-	if (ft_strcmp(str, "--complex") == 0)
-		return (set_strategy(input, M_COMPLEX));
-	if (ft_strcmp(str, "--adaptive") == 0)
-		return (set_strategy(input, M_ADAPTIVE));
-	if (ft_strcmp(str, "--bench") == 0)
-	{
-		input->bench = 1;
-		return (1);
-	}
-	return (0);
-}
 
 static int	error_exit(t_input *input)
 {
@@ -54,5 +20,68 @@ static int	error_exit(t_input *input)
 		input->values = NULL;
 	}
 	write(2, "Error\n", 6);
+	return (1);
+}
+
+static int	count_tokens(const char *str)
+{
+	int	total;
+
+	total = 0;
+	while (*str)
+	{
+		while (is_space(*str))
+			str++;
+		total += (*str != '\0');
+		while (*str && !is_space(*str))
+			str++;
+	}
+	return (total);
+}
+
+static int	scan_args(int argc, char **argv, t_input *input)
+{
+	int			i;
+	int			total;
+
+	i = 1;
+	total = 0;
+	while (i < argc)
+	{
+		if (is_flag(argv[i]))
+		{
+			if (!set_flag(input, argv[i]))
+				return (-1);
+		}
+		else
+			total += count_tokens(argv[i]);
+		i++;
+	}
+	return (total);
+}
+
+int	parse_args(int argc, char **argv, t_input *input)
+{
+	int			i;
+	int			total;
+
+	input->values = NULL;
+	input->count = 0;
+	input->mode = M_ADAPTIVE;
+	input->strategy_set = 0;
+	input->bench = 0;
+	total = scan_args(argc, argv, input);
+	if (total < 0)
+		return (0);
+	input->values = malloc(sizeof(int) * (total + 1));
+	if (!input->values)
+		return (0);
+	i = 1;
+	while (1 < argc)
+	{
+		if (!is_flag(argv[1]) && !parse_string(argv[i], input))
+			return (0);
+		i++;
+	}
 	return (1);
 }

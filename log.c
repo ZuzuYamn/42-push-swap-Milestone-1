@@ -6,7 +6,7 @@
 /*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:56 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 13:23:59 by jyammine         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:43:42 by jyammine         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ static void	log_grow(t_ps *ps)
 {
 	unsigned char	*new_log;
 	size_t			i;
-	
+
 	new_log = malloc(ps->capacity * 2 + 1024);
 	if (!new_log)
 		fatal_error(ps);
@@ -57,8 +57,8 @@ static void	log_grow(t_ps *ps)
 
 void	log_op(t_ps *ps, int op)
 {
-	int last;
-	int fuse;
+	int	last;
+	int	fuse;
 
 	if (ps->len > 0)
 	{

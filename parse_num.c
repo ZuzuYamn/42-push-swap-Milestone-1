@@ -6,7 +6,7 @@
 /*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:51 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 13:19:00 by jyammine         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:44:40 by jyammine         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	is_space(char chr)
 static int	read_sign(const char **cursor)
 {
 	int	sign;
+
 	sign = 1;
 	if (**cursor == '-' || **cursor == '+')
 	{
@@ -64,7 +65,7 @@ int	parse_string(const char *str, t_input *input)
 	found = 0;
 	while (*str)
 	{
-		while(is_space(*str))
+		while (is_space(*str))
 			str++;
 		if (!*str)
 			break ;
