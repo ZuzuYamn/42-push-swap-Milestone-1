@@ -65,15 +65,15 @@ Writes: `stack.c`, `stack2.c`. Operates on `t_stack`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `int stack_init(t_stack *stack, int capacity)` | Allocates the array and sets `head = 0`, `size = 0`. | `int`: 1 on success, 0 if the allocation fails. |
-| `int stack_at(t_stack *stack, int i)` | Reads the element at depth `i` (0 is the top) as `data[(head + i) % capacity]`. Does not change the stack. | `int`: the value at depth `i`. |
-| `void stack_push_front(t_stack *stack, int value)` | Adds a value on top: moves `head` back one, writes there, increases `size`. | void. |
-| `int stack_pop_front(t_stack *stack)` | Removes the top: reads it, moves `head` forward one, decreases `size`. | `int`: the removed top value. |
-| `void stack_push_back(t_stack *stack, int value)` | Adds a value at the bottom, at index `head + size`. Used while building a stack. | void. |
-| `int stack_pop_back(t_stack *stack)` | Removes the bottom element. | `int`: the removed bottom value. |
-| `void stack_rotate(t_stack *stack)` | `ra` / `rb`: moves the top element to the bottom. | void. Does nothing if `size` is 1 or less. |
-| `void stack_reverse_rotate(t_stack *stack)` | `rra` / `rrb`: moves the bottom element to the top. | void. Does nothing if `size` is 1 or less. |
-| `void stack_swap(t_stack *stack)` | `sa` / `sb`: swaps the top two. | void. Does nothing if `size` is 1 or less. |
+| P `int stack_init(t_stack *stack, int capacity)` | Allocates the array and sets `head = 0`, `size = 0`. | `int`: 1 on success, 0 if the allocation fails. |
+| J `int stack_at(t_stack *stack, int i)` | Reads the element at depth `i` (0 is the top) as `data[(head + i) % capacity]`. Does not change the stack. | `int`: the value at depth `i`. |
+| P `void stack_push_front(t_stack *stack, int value)` | Adds a value on top: moves `head` back one, writes there, increases `size`. | void. |
+| J `int stack_pop_front(t_stack *stack)` | Removes the top: reads it, moves `head` forward one, decreases `size`. | `int`: the removed top value. |
+| P `void stack_push_back(t_stack *stack, int value)` | Adds a value at the bottom, at index `head + size`. Used while building a stack. | void. |
+| J `int stack_pop_back(t_stack *stack)` | Removes the bottom element. | `int`: the removed bottom value. |
+| J `void stack_rotate(t_stack *stack)` | `ra` / `rb`: moves the top element to the bottom. | void. Does nothing if `size` is 1 or less. |
+| J `void stack_reverse_rotate(t_stack *stack)` | `rra` / `rrb`: moves the bottom element to the top. | void. Does nothing if `size` is 1 or less. |
+| P `void stack_swap(t_stack *stack)` | `sa` / `sb`: swaps the top two. | void. Does nothing if `size` is 1 or less. |
 
 ---
 
@@ -83,13 +83,13 @@ Writes: `ops.c`, `op_name.c`, `log.c` (basic append only). Operates on `t_ps`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `static void do_swap(t_ps *ps, int op)` | Applies `sa`, `sb` or `ss` to the stacks. | void. |
-| `static void do_push(t_ps *ps, int op)` | Applies `pa` or `pb`. Does nothing if the source stack is empty. | void. |
-| `static void do_rot(t_ps *ps, int op)` | Applies `ra`, `rb`, `rr`, `rra`, `rrb` or `rrr`. | void. |
-| `void exec_op(t_ps *ps, int op)` | The one entry point for every move. Applies the operation to the stacks, then records it. All sorting code calls this, never the stack functions directly. | void. |
-| `void log_op(t_ps *ps, int op)` | Appends `op` to `history`. Step 12 adds cancellation and fusion here. | void. |
-| `char *op_name(int op)` | Returns the printed text for an operation, such as `"ra"`. | `char *`: a read-only string. Never freed. |
-| `static char *name_low(int op)` | Helper for `op_name`: returns the names of the first five operations. | `char *`: a read-only string. |
+| P `static void do_swap(t_ps *ps, int op)` | Applies `sa`, `sb` or `ss` to the stacks. | void. |
+| P `static void do_push(t_ps *ps, int op)` | Applies `pa` or `pb`. Does nothing if the source stack is empty. | void. |
+| J `static void do_rot(t_ps *ps, int op)` | Applies `ra`, `rb`, `rr`, `rra`, `rrb` or `rrr`. | void. |
+| J `void exec_op(t_ps *ps, int op)` | The one entry point for every move. Applies the operation to the stacks, then records it. All sorting code calls this, never the stack functions directly. | void. |
+| J `void log_op(t_ps *ps, int op)` | Appends `op` to `history`. Step 12 adds cancellation and fusion here. | void. |
+| P `char *op_name(int op)` | Returns the printed text for an operation, such as `"ra"`. | `char *`: a read-only string. Never freed. |
+| P `static char *name_low(int op)` | Helper for `op_name`: returns the names of the first five operations. | `char *`: a read-only string. |
 
 ---
 
@@ -99,16 +99,16 @@ Writes: `parse.c`, `parse_num.c`, `main.c` (error exit). Operates on `t_input`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `int is_space(char chr)` | Checks for space and the whitespace characters 9 to 13. | `int`: 1 if whitespace, 0 otherwise. |
-| `static int read_sign(const char **cursor)` | Skips an optional `+` or `-` and returns the sign. | `int`: 1 or -1. |
-| `int read_number(const char **cursor, int *out)` | Reads one integer token into `*out`. Fails on letters, a trailing junk character, or a value outside the int range. | `int`: 1 on success, 0 on error. On error `*out` is not meaningful. |
-| `int parse_string(const char *str, t_input *input)` | Reads every integer inside one argument (an argument may hold several, separated by spaces). | `int`: 1 if at least one number was read and all were valid, 0 otherwise. |
-| `static int is_flag(const char *arg)` | Checks whether the argument starts with `--`. | `int`: 1 if it is a flag, 0 otherwise. |
-| `static int set_flag(t_input *input, const char *str)` | Handles `--simple`, `--medium`, `--complex`, `--adaptive`, `--bench`. Rejects a second strategy flag and unknown flags. | `int`: 1 if the flag was accepted, 0 if not. |
-| `static int count_tokens(const char *str)` | Counts the integers in one argument, so the array can be allocated once. | `int`: the count. |
-| `static int scan_args(int argc, char **argv, t_input *input)` | First pass over arguments: applies the flags and totals the integers. | `int`: the total number of integers, or -1 if a flag is invalid. |
-| `int parse_args(int argc, char **argv, t_input *input)` | Entry point. Runs the scan, allocates `values`, then reads every number in order. | `int`: 1 on success, 0 on error. |
-| `static int error_exit(t_input *input)` | Prints `Error` on stderr, frees the input array. | `int`: always 1, so `main` can `return (error_exit(...))`. |
+| P `int is_space(char chr)` | Checks for space and the whitespace characters 9 to 13. | `int`: 1 if whitespace, 0 otherwise. |
+| P `static int read_sign(const char **cursor)` | Skips an optional `+` or `-` and returns the sign. | `int`: 1 or -1. |
+| J `int read_number(const char **cursor, int *out)` | Reads one integer token into `*out`. Fails on letters, a trailing junk character, or a value outside the int range. | `int`: 1 on success, 0 on error. On error `*out` is not meaningful. |
+| J `int parse_string(const char *str, t_input *input)` | Reads every integer inside one argument (an argument may hold several, separated by spaces). | `int`: 1 if at least one number was read and all were valid, 0 otherwise. |
+| P `static int is_flag(const char *arg)` | Checks whether the argument starts with `--`. | `int`: 1 if it is a flag, 0 otherwise. |
+| P `static int set_flag(t_input *input, const char *str)` | Handles `--simple`, `--medium`, `--complex`, `--adaptive`, `--bench`. Rejects a second strategy flag and unknown flags. | `int`: 1 if the flag was accepted, 0 if not. |
+| J `static int count_tokens(const char *str)` | Counts the integers in one argument, so the array can be allocated once. | `int`: the count. |
+| J `static int scan_args(int argc, char **argv, t_input *input)` | First pass over arguments: applies the flags and totals the integers. | `int`: the total number of integers, or -1 if a flag is invalid. |
+| J `int parse_args(int argc, char **argv, t_input *input)` | Entry point. Runs the scan, allocates `values`, then reads every number in order. | `int`: 1 on success, 0 on error. |
+| P`static int error_exit(t_input *input)` | Prints `Error` on stderr, frees the input array. | `int`: always 1, so `main` can `return (error_exit(...))`. |
 
 ---
 
