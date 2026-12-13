@@ -6,7 +6,7 @@
 /*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:56 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 13:11:30 by jyammine         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:23:59 by jyammine         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	fuse_ops(int prev, int cur)
 {
 	if ((prev == SA && cur == SB) || (prev == SB && cur == SA))
 		return (SS);
-	if ((prev == RA && cur == RB) || (prev = RB && cur == RA))
+	if ((prev == RA && cur == RB) || (prev == RB && cur == RA))
 		return (RR);
 	if ((prev == RRA && cur == RRB) || (prev == RRB && cur == RRA))
 		return (RRR);
