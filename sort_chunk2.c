@@ -14,6 +14,9 @@
 
 static int	second_is_closer(t_ps *ps, int want)
 {
+	if (want <= 0)
+		return (0);
+	return (rotation_cost(&ps->b, want - 1) < rotation_cost(&ps->b, want));
 }
 
 static void	pull_phase(t_ps *ps)
