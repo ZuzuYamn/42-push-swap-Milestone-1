@@ -56,7 +56,7 @@ static int	hoare_partition(int *array, int low, int high)
 	int	j;
 	int	tmp;
 
-	pivot = array[low - [(high - low) / 2]];
+	pivot = array[low + (high - low) / 2];
 	i = low - 1;
 	j = high + 1;
 	while (1)
