@@ -6,17 +6,17 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:26:00 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/13 15:59:54 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/21 14:13:05 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static  void	write_all(const char *buf, size_t len)
+static void	write_all(const char *buf, size_t len)
 {
 	size_t	written;
 	ssize_t	byte_read;
-	
+
 	written = 0;
 	while (written < len)
 	{
@@ -45,7 +45,7 @@ static size_t	append_op(char *buf, size_t pos, int op)
 
 void	print_ops(t_ps *ps)
 {
-    char	*buf;
+	char	*buf;
 	size_t	i;
 	size_t	pos;
 
