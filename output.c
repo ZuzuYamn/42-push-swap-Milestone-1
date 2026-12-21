@@ -21,7 +21,7 @@ static  void	write_all(const char *buf, size_t len)
 	while (written < len)
 	{
 		byte_read = write(1, buf + written, len - written);
-		if (bute_read <= 0)
+		if (byte_read <= 0)
 			return ;
 		written += (size_t)byte_read;
 	}
@@ -53,7 +53,7 @@ void	print_ops(t_ps *ps)
 	pos = 0;
 	if (!ps || ps->len == 0)
 		return ;
-	buf = malloc(ps->len * sizof(int));
+	buf = malloc(ps->len * sizeof(int));
 	if (!buf)
 		fatal_error(ps);
 	while (i < ps->len)
