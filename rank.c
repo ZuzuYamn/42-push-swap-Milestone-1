@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:41:28 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/13 15:17:03 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/21 14:18:53 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,10 @@ static int	hoare_partition(int *array, int low, int high)
 	j = high + 1;
 	while (1)
 	{
-		while (array[++i] < pivot);
-		while (array[--j] > pivot);
+		while (array[++i] < pivot)
+			;
+		while (array[--j] > pivot)
+			;
 		if (i >= j)
 			return (j);
 		tmp = array[i];
@@ -74,6 +76,7 @@ static int	hoare_partition(int *array, int low, int high)
 void	quick_sort_int(int *array, int low, int high)
 {
 	int	pivot;
+
 	while (low < high)
 	{
 		pivot = hoare_partition(array, low, high);
