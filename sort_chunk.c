@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:24:17 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/21 16:39:33 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/21 16:41:05 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ int	int_sqrt(int number)
 
 static int	nearest_in_window(t_stack *stack, int limit)
 {
-	int top;
-	int bottom;
+	int	top;
+	int	bottom;
 
 	top = 0;
 	while (top < stack->size && stack_at(stack, top) >= limit)
@@ -40,12 +40,12 @@ static int	nearest_in_window(t_stack *stack, int limit)
 	return (bottom);
 }
 
-static void push_phase(t_ps *ps, int offset)
+static void	push_phase(t_ps *ps, int offset)
 {
-	int	pushed;
+	int pushed;
 	int pos;
 	int val;
-	
+
 	pushed = 0;
 	while (ps->a.size > 0)
 	{
