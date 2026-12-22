@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:40:18 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 15:16:21 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 21:16:39 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,16 +28,16 @@ static void	pull_phase(t_ps *ps)
 	{
 		if (second_is_closer(ps, want))
 		{
-			rotate_to_top(ps, 0, find_ps(&ps->b, want - 1));
+			rotate_to_top(ps, 0, find_pos(&ps->b, want - 1));
 			exec_op(ps, PA);
-			rotate_to_top(ps, 0, find_ps(&ps->b, want));
+			rotate_to_top(ps, 0, find_pos(&ps->b, want));
 			exec_op(ps, PA);
 			exec_op(ps, SA);
 			want -= 2;
 		}
 		else
 		{
-			rotate_to_top(ps, 0, find_ps(&ps->b, want));
+			rotate_to_top(ps, 0, find_pos(&ps->b, want));
 			exec_op(ps, PA);
 			want--;
 		}
