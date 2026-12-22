@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 13:52:04 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 15:06:23 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 15:17:10 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,19 +28,19 @@ static void	sort_top_three(t_ps *ps)
 
 void	quick_small_chunk(t_ps *ps, t_chunk *chunk)
 {
-	int i;
+	int	i;
 
-    if (chunk->loc != TOP_A)
-    {
-        i = 0;
-        while (i < chunk->size)
-        {
-            move_to(ps, chunk->loc, TOP_A);
-            i++;
-        }
-        if (chunk->size == 2 && stack_at(&ps->a, 0) > stack_at(&ps->a, 1))
-            exec_op(ps, SA);
-        else if (chunk->size == 3)
-            sort_top_three(ps);
-    }
+	if (chunk->loc != TOP_A)
+	{
+		i = 0;
+		while (i < chunk->size)
+		{
+			move_to(ps, chunk->loc, TOP_A);
+			i++;
+		}
+		if (chunk->size == 2 && stack_at(&ps->a, 0) > stack_at(&ps->a, 1))
+			exec_op(ps, SA);
+		else if (chunk->size == 3)
+			sort_top_three(ps);
+	}
 }
