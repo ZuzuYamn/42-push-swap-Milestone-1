@@ -8,35 +8,55 @@
 
 This implementation ranks inputs, measures initial disorder using a Fenwick tree, and supports four sorting strategies—**Selection Sort** ($O(n^2)$), **Chunk Sort** ($O(n\sqrt{n})$), **3-Way Quick Sort** ($O(n \log n)$), and **LIS Insertion Sort** ($O(n)$ on low-disorder inputs)—along with an **Adaptive** mode that selects the best algorithm based on disorder and a `--bench` flag that prints performance metrics to `stderr`.
 
+The bonus program **`checker`** reads instructions from `stdin`, executes them on the input stack, and verifies whether stack **a** is sorted and stack **b** is empty (`OK` / `KO`).
+
 ---
 
 ## Instructions
 
 ### Compilation
 
-Compile the project (including `libft`) with:
+Compile the mandatory `push_swap` binary (including `libft`):
 
 ```bash
 make
 ```
 
+Compile the bonus `checker` binary:
+
+```bash
+make bonus
+```
+
 Other available targets:
-- `make clean` — removes object files.
-- `make fclean` — removes object files and the `push_swap` binary.
-- `make re` — rebuilds the project from scratch.
+
+* `make clean` — removes object files (mandatory and bonus).
+* `make fclean` — removes object files, `push_swap`, and `checker`.
+* `make re` — rebuilds the project from scratch.
 
 ### Execution
+
+#### `push_swap`
 
 ```bash
 ./push_swap [FLAGS] <list of integers>
 ```
 
 **Available flags:**
-- `--adaptive` *(default)* — selects the algorithm based on input disorder (LIS if `< 0.2`, Chunk if `< 0.5`, Quick Sort otherwise; small sorter for `n <= 5`).
-- `--simple` — forces Selection Sort.
-- `--medium` — forces Chunk Sort.
-- `--complex` — forces 3-Way Quick Sort.
-- `--bench` — prints disorder percentage, strategy, complexity class, and per-operation counts to `stderr`.
+
+* `--adaptive` *(default)* — selects the algorithm based on input disorder (LIS if `< 0.2`, Chunk if `< 0.5`, Quick Sort otherwise; small sorter for `n <= 5`).
+* `--simple` — forces Selection Sort.
+* `--medium` — forces Chunk Sort.
+* `--complex` — forces 3-Way Quick Sort.
+* `--bench` — prints disorder percentage, strategy, complexity class, and per-operation counts to `stderr`.
+
+#### `checker` (Bonus)
+
+```bash
+./checker <list of integers>
+```
+
+Reads operations from `stdin` (one per line) and prints `OK` if stack **a** is sorted and stack **b** is empty, `KO` otherwise, or `Error` to `stderr` on invalid input/instructions.
 
 **Examples:**
 
@@ -44,7 +64,7 @@ Other available targets:
 ./push_swap 3 2 1 5 4
 ./push_swap --bench 4 67 3 87 23
 ./push_swap --complex "10 -5 42 0 7"
-ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker_linux $ARG
+ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker $ARG
 ```
 
 ---
@@ -56,7 +76,7 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker_l
 ### Shared vocabulary
 
 | Term | Meaning in this project |
-|---|---|
+| ----- | ----- |
 | **Stack a / b** | The two stacks. Operations move numbers between them. The goal is for `a` to hold `0..n-1` in ascending order from top to bottom. |
 | **Top / bottom** | The top is the first element (depth 0). The bottom is the last element. |
 | **Rank** | A value replaced by its position in the sorted list (`0` to `n-1`). Every algorithm sorts ranks, never raw numbers. |
@@ -76,7 +96,7 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker_l
 #### Enums
 
 | Name | Values | Used for |
-|---|---|---|
+| ----- | ----- | ----- |
 | `e_op` | `SA, SB, SS, PA, PB, RA, RB, RR, RRA, RRB, RRR, OP_COUNT` | The 11 operations. `OP_COUNT` is the number of them, used to size the per-operation counters in `--bench`. |
 | `e_mode` | `M_ADAPTIVE, M_SIMPLE, M_MEDIUM, M_COMPLEX` | The strategy the user asked for, from the flags. |
 | `e_algo` | `A_SELECT, A_LIS, A_CHUNK, A_QUICK` | The algorithm actually run. Differs from the mode when `--adaptive` chooses by disorder. |
@@ -85,7 +105,7 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker_l
 #### Structs
 
 | Name | Fields | Used for |
-|---|---|---|
+| ----- | ----- | ----- |
 | `t_stack` | `data`, `capacity`, `head`, `size` | One stack, implemented as a circular buffer. |
 | `t_input` | `values`, `count`, `mode`, `strategy_set`, `bench` | What the parser produces, before ranking. |
 | `t_ps` | `a`, `b`, `history`, `len`, `capacity`, `inversions`, `pairs`, `count`, `mode`, `algo`, `bench` | The whole program state. Passed to almost every function, so there are no globals. |
@@ -99,14 +119,14 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker_l
 ### 1. Core data & build (`push_swap.h`, `Makefile`)
 
 | Name | Kind | Used for |
-|---|---|---|
+| ----- | ----- | ----- |
 | `push_swap.h` | header | Declares every type and function prototype (with named parameters per Norminette). |
-| `Makefile` | build file | Compiles `libft` and all sources with `-Wall -Wextra -Werror` into `push_swap`. |
+| `Makefile` | build file | Compiles `libft`, `push_swap`, and the bonus `checker` with `-Wall -Wextra -Werror`. |
 
 ### 2. Stacks as circular buffers (`stack.c`, `stack2.c`)
 
 | Function | Used for | Returns |
-|---|---|---|
+| ----- | ----- | ----- |
 | `int stack_init(t_stack *stack, int capacity)` | Allocates the array and sets `head = 0`, `size = 0`. | `int`: 1 on success, 0 on allocation failure. |
 | `int stack_at(t_stack *stack, int i)` | Reads the element at depth `i` (0 is top) as `data[(head + i) % capacity]`. | `int`: the value at depth `i`. |
 | `void stack_push_front(t_stack *stack, int value)` | Adds a value on top, moving `head` back one and increasing `size`. | void. |
@@ -120,7 +140,7 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker_l
 ### 3. Operations & history optimization (`ops.c`, `op_name.c`, `log.c`)
 
 | Function | Used for | Returns |
-|---|---|---|
+| ----- | ----- | ----- |
 | `static void do_swap(t_ps *ps, int op)` | Applies `sa`, `sb`, or `ss`. | void. |
 | `static void do_push(t_ps *ps, int op)` | Applies `pa` or `pb`. | void. |
 | `static void do_rot(t_ps *ps, int op)` | Applies `ra`, `rb`, `rr`, `rra`, `rrb`, or `rrr`. | void. |
@@ -134,7 +154,7 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker_l
 ### 4. Input parsing (`parse.c`, `parse_num.c`, `parse_flags.c`, `main.c`)
 
 | Function | Used for | Returns |
-|---|---|---|
+| ----- | ----- | ----- |
 | `int is_space(char chr)` | Checks for space and whitespace characters 9 to 13. | `int`: 1 if whitespace, 0 otherwise. |
 | `int read_number(const char **cursor, int *out)` | Reads one integer token, rejecting non-digits and int overflow. | `int`: 1 on success, 0 on error. |
 | `int parse_string(const char *str, t_input *input)` | Reads all space-separated integers inside one argument. | `int`: 1 if valid, 0 otherwise. |
@@ -145,7 +165,7 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker_l
 ### 5. Ranking, initialization & disorder (`rank.c`, `init.c`, `init2.c`, `disorder.c`, `output.c`)
 
 | Function | Used for | Returns |
-|---|---|---|
+| ----- | ----- | ----- |
 | `void quick_sort_int(int *array, int low, int high)` | In-place quicksort on a copy of the input values ($O(\log n)$ stack depth). | void. |
 | `int has_duplicate(int *sorted, int count)` | Checks adjacent elements in the sorted copy for duplicates. | `int`: 1 if duplicate, 0 otherwise. |
 | `int rank_of(int *sorted, int count, int value)` | Binary search returning the 0-based rank of `value`. | `int`: rank in `0..count-1`. |
@@ -156,38 +176,42 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker_l
 
 ### 6. Strategy dispatch & sorting algorithms
 
-- **Dispatch (`solve.c`):** `solve` selects the algorithm from flags or disorder (`< 0.2` → LIS, `< 0.5` → Chunk, else Quick; `n <= 5` under adaptive → `sort_small`).
-- **Small Sorter (`sort_small.c`):** `sort_small` handles `n <= 5` by pushing minimums to `b` and sorting the remaining 3 with `sort_three`.
-- **Selection Sort (`sort_select.c`, `select_helpers.c`):** `sort_select` repeatedly rotates the next smallest rank to the top of `a` and pushes it to `b`.
-- **Chunk Sort (`sort_chunk.c`, `sort_chunk2.c`):** `sort_chunk` pushes elements to `b` using a sliding window of $\approx 1.5\sqrt{n}$, then pulls the largest back with look-ahead swaps.
-- **3-Way Quick Sort (`quick_move.c`, `quick_split.c`, `quick_easy.c`, `sort_quick.c`):** `sort_quick` recursively partitions chunks across all four stack ends (`TOP_A`, `BOT_A`, `TOP_B`, `BOT_B`) into thirds, sorting base chunks of size $\le 3$ at `TOP_A`.
-- **LIS Insertion (`lis.c`, `lis_plan.c`, `lis_run.c`, `sort_lis.c`):** `sort_lis` keeps the Longest Increasing Subsequence in `a`, pushes all other elements to `b`, and greedily inserts each element back at its cheapest rotation cost.
+* **Dispatch (`solve.c`):** `solve` selects the algorithm from flags or disorder (`< 0.2` → LIS, `< 0.5` → Chunk, else Quick; `n <= 5` under adaptive → `sort_small`).
+* **Small Sorter (`sort_small.c`):** `sort_small` handles `n <= 5` by pushing minimums to `b` and sorting the remaining 3 with `sort_three`.
+* **Selection Sort (`sort_select.c`, `select_helpers.c`):** `sort_select` repeatedly rotates the next smallest rank to the top of `a` and pushes it to `b`.
+* **Chunk Sort (`sort_chunk.c`, `sort_chunk2.c`):** `sort_chunk` pushes elements to `b` using a sliding window of $\approx 1.5\sqrt{n}$, then pulls the largest back with look-ahead swaps.
+* **3-Way Quick Sort (`quick_move.c`, `quick_split.c`, `quick_easy.c`, `sort_quick.c`):** `sort_quick` recursively partitions chunks across all four stack ends (`TOP_A`, `BOT_A`, `TOP_B`, `BOT_B`) into thirds, sorting base chunks of size $\le 3$ at `TOP_A`.
+* **LIS Insertion (`lis.c`, `lis_plan.c`, `lis_run.c`, `sort_lis.c`):** `sort_lis` keeps the Longest Increasing Subsequence in `a`, pushes all other elements to `b`, and greedily inserts each element back at its cheapest rotation cost.
 
 ### 7. Benchmark report & utilities (`bench.c`, `bench_names.c`, `utils.c`)
 
 | Function | Used for | Returns |
-|---|---|---|
+| ----- | ----- | ----- |
 | `void print_bench(t_ps *ps)` | Prints disorder, strategy, Big-O class, and per-operation counts to `stderr`. | void. |
 | `char *cls_name(int mode)` | Returns `"Adaptive"`, `"Simple"`, `"Medium"`, or `"Complex"`. | `char *`: read-only string. |
 | `char *big_o(int algo)` | Returns the complexity class string for the executed algorithm. | `char *`: read-only string. |
 | `int str_equal(const char *first, const char *second)` | Compares two C strings for equality. | `int`: 1 if equal, 0 otherwise. |
 | `void fatal_error(t_ps *ps)` | Prints `Error\n` to `stderr`, frees `t_ps`, and exits with status 1. | void (does not return). |
 
+### 8. Bonus checker (`checker_bonus.c`)
+
+| Function | Used for | Returns |
+| ----- | ----- | ----- |
+| `static int match_op(const char *line)` | Matches a `stdin` line against the 11 valid operation names (requiring trailing `\n`). | `int`: an `e_op` value, or -1 if invalid. |
+| `static int read_and_exec(t_ps *ps)` | Reads instructions from `stdin` via `get_next_line` and executes each with `exec_op`. | `int`: 1 on EOF, 0 on invalid instruction. |
+| `int main(int argc, char **argv)` | Parses input, runs `read_and_exec`, and prints `OK` or `KO` to `stdout`. | `int`: 0 on success, 1 on error. |
+
 ---
 
 ## Contributions
 
-- **pakiki:** Circular buffer setup & mutations, operation execution (`do_swap`, `do_push`, `op_name`), flag parsing, duplicate/rank helpers, `ps_init`/`ps_free`, buffered output, strategy dispatch, small sorter, chunk sort, 3-way quicksort, and benchmark helpers.
-- **jyammine:** Circular buffer access/rotations, operation logging & history optimization (`log_op`, fusion/cancellation), numeric & argument parsing, Hoare quicksort, Fenwick tree inversion counter, selection sort & helpers, LIS patience sorting & greedy insertion, and benchmark reporting.
+* **pakiki:** Circular buffer setup & mutations, operation execution (`do_swap`, `do_push`, `op_name`), flag parsing, duplicate/rank helpers, `ps_init`/`ps_free`, buffered output, strategy dispatch, small sorter, chunk sort, 3-way quicksort, benchmark helpers, and bonus `checker`.
+* **jyammine:** Circular buffer access/rotations, operation logging & history optimization (`log_op`, fusion/cancellation), numeric & argument parsing, Hoare quicksort, Fenwick tree inversion counter, selection sort & helpers, LIS patience sorting & greedy insertion, and benchmark reporting.
 
 ---
 
 ## Resources
 
-- **Fenwick Tree (Binary Indexed Tree):** [CP-Algorithms — Fenwick Tree](https://cp-algorithms.com/data_structures/fenwick.html)
-- **Longest Increasing Subsequence (Patience Sorting):** [CP-Algorithms — Longest Increasing Subsequence](https://cp-algorithms.com/sequences/longest_increasing_subsequence.html)
-- **42 Norminette:** [42 School Norm Documentation](https://github.com/42School/norminette)
-
-### AI Usage
-
-AI assistance was used during development for explaining algorithmic trade-offs (3-way quicksort chunk routing and LIS cost planning), debugging compiler/linker errors and Norminette constraints, and structuring documentation. All code was reviewed, integrated, and tested by the authors.
+* **Fenwick Tree (Binary Indexed Tree):** [CP-Algorithms — Fenwick Tree](https://cp-algorithms.com/data_structures/fenwick.html)
+* **Longest Increasing Subsequence (Patience Sorting):** [CP-Algorithms — Longest Increasing Subsequence](https://cp-algorithms.com/sequences/longest_increasing_subsequence.html)
+* **42 Norminette:** [42 School Norm Documentation](https://github.com/42School/norminette)
