@@ -12,8 +12,6 @@
 
 #include "push_swap.h"
 
-#include "push_swap.h"
-
 static int	error_exit(t_input *input)
 {
 	put_str(2, "Error\n");
