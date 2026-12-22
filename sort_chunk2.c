@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:40:18 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/21 16:57:05 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 15:16:21 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	pull_phase(t_ps *ps)
 			rotate_to_top(ps, 0, find_ps(&ps->b, want));
 			exec_op(ps, PA);
 			exec_op(ps, SA);
-			want -=2 ;
+			want -= 2;
 		}
 		else
 		{
@@ -46,9 +46,9 @@ static void	pull_phase(t_ps *ps)
 
 void	sort_chunk(t_ps *ps)
 {
-	int offset;
+	int	offset;
 
-	offset = (int_sqrt(ps->a.size * 2))/3;
+	offset = (int_sqrt(ps->a.size * 2)) / 3;
 	if (offset < 1)
 		offset = 1;
 	push_phase(ps, offset);
