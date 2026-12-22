@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:00:33 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 16:43:33 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 21:26:25 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	fatal_error(t_ps *ps)
 {
-	ft_putsr_fd(2, "Error\n");
+	ft_putstr_fd("Error\n", 2);
 	ps_free(ps);
 	exit(1);
 }

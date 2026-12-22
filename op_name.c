@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:58 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 12:17:25 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 21:35:33 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ static char	*name_low(int op)
 		return ("pa");
 	else if (op == PB)
 		return ("pb");
+	return ("");
 }
 
 char	*op_name(int op)
@@ -40,6 +41,5 @@ char	*op_name(int op)
 		return ("rrb");
 	else if (op == RRR)
 		return ("rrr");
-	else
-		return (name_low(op));
+	return (name_low(op));	
 }

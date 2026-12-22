@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 19:50:32 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/13 15:04:42 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 21:43:22 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,20 +114,21 @@ int					stack_pop_back(t_stack *stack);
 void				stack_rotate(t_stack *stack);
 void				stack_reverse_rotate(t_stack *stack);
 void				stack_swap(t_stack *stack);
-
+int					is_flag(const char *arg);
+int					set_flag(t_input *input, const char *str);
 void				exec_op(t_ps *ps, int op);
 void				log_op(t_ps *ps, int op);
 char				*op_name(int op);
-
+void				push_phase(t_ps *ps, int offset);
 int					is_space(char chr);
 int					read_number(const char **cursor, int *out);
 int					parse_string(const char *str, t_input *input);
 int					parse_args(int argc, char **argv, t_input *input);
-
+void				put_disorder(t_ps *ps);
 void				quick_sort_int(int *array, int low, int high);
 int					has_duplicate(int *sorted, int count);
 int					rank_of(int *sorted, int count, int value);
-
+void				put_count(int op, long number, char *separator);
 int					ps_init(t_ps *ps, t_input *input);
 void				ps_free(t_ps *ps);
 
@@ -135,7 +136,7 @@ void				print_ops(t_ps *ps);
 
 long				count_inversions(t_stack *stack);
 
-void				solve(t_ps *ps);
+void				sort_small(t_ps *ps);
 
 int					is_sorted(t_stack *stack);
 int					find_pos(t_stack *stack, int value);

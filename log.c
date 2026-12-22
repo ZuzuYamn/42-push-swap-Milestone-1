@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   log.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:56 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 13:43:42 by jyammine         ###   ########.fr       */
+/*   Updated: 2026/12/22 21:26:09 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,5 +77,5 @@ void	log_op(t_ps *ps, int op)
 	}
 	if (ps->len == ps->capacity)
 		log_grow(ps);
-	ps->history[ps->len++] == op;
+	ps->history[ps->len++] = op;
 }

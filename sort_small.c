@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 15:56:28 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/21 16:23:34 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 21:43:01 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static void	sort_three(t_ps *ps)
 		exec_op(ps, RRA);
 }
 
-void	solve(t_ps *ps)
+void	sort_small(t_ps *ps)
 {
 	if (ps->a.size <= 1)
 		return ;

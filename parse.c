@@ -3,25 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jyammine <jyammine@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:54 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/13 13:46:29 by jyammine         ###   ########.fr       */
+/*   Updated: 2026/12/22 21:30:31 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	error_exit(t_input *input)
-{
-	if (input && input->values)
-	{
-		free(input->values);
-		input->values = NULL;
-	}
-	write(2, "Error\n", 6);
-	return (1);
-}
 
 static int	count_tokens(const char *str)
 {

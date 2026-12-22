@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:43 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/22 21:10:54 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 21:44:08 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static int	error_exit(t_input *input)
 {
-	put_str(2, "Error\n");
+	ft_putstr_fd("Error\n", 2);
 	free(input->values);
 	return (1);
 }
@@ -37,7 +37,7 @@ int	main(int argc, char **argv)
 	if (!ps_init(&ps, &input))
 		return (error_exit(&input));
 	free(input.values);
-	solve(&ps);
+	sort_small(&ps);
 	print_ops(&ps);
 	if (ps.bench)
 		print_bench(&ps);
