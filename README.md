@@ -227,7 +227,7 @@ Writes: `sort_chunk.c`.
 
 ---
 
-## 14. Quick sort on two stacks
+## 14. P Quick sort on two stacks
 
 Writes: `quick_move.c`, `quick_split.c`, `quick_easy.c`, `sort_quick.c`.
 
@@ -248,7 +248,7 @@ Writes: `quick_move.c`, `quick_split.c`, `quick_easy.c`, `sort_quick.c`.
 
 ---
 
-## 15. LIS insertion (low disorder)
+## 15. J LIS insertion (low disorder)
 
 Writes: `lis.c`, `lis_plan.c`, `lis_run.c`, `sort_lis.c`.
 
@@ -277,27 +277,16 @@ Writes: `bench.c`, `bench_names.c`, `utils.c`.
 
 | Function | Used for | Returns |
 |---|---|---|
-| `static void put_disorder(t_ps *ps)` | Prints the disorder as a percentage with two decimals. | void. |
-| `static void put_strategy(t_ps *ps)` | Prints the strategy name and its complexity class. | void. |
-| `static void put_count(int op, long number, char *separator)` | Prints one `name: count` pair followed by a separator. | void. |
-| `static void print_counts(long *counts)` | Prints the counter for every operation, in the layout the subject shows. | void. |
-| `void print_bench(t_ps *ps)` | Counts operations in the history and prints the whole report to stderr. | void. |
-| `char *cls_name(int mode)` | Strategy name for the report: Adaptive, Simple, Medium or Complex. | `char *`: a read-only string. |
-| `char *big_o(int algo)` | Complexity class of the algorithm that ran. | `char *`: a read-only string. |
+| P `static void put_disorder(t_ps *ps)` | Prints the disorder as a percentage with two decimals. | void. |
+| J `static void put_strategy(t_ps *ps)` | Prints the strategy name and its complexity class. | void. |
+| P`static void put_count(int op, long number, char *separator)` | Prints one `name: count` pair followed by a separator. | void. |
+| J `static void print_counts(long *counts)` | Prints the counter for every operation, in the layout the subject shows. | void. |
+| J `void print_bench(t_ps *ps)` | Counts operations in the history and prints the whole report to stderr. | void. |
+| P `char *cls_name(int mode)` | Strategy name for the report: Adaptive, Simple, Medium or Complex. | `char *`: a read-only string. |
+| P `char *big_o(int algo)` | Complexity class of the algorithm that ran. | `char *`: a read-only string. |
 | `void put_str(int fd, const char *str)` | Writes a C string to a file descriptor. | void. |
 | `void put_nbr(int fd, long number)` | Writes a number in decimal. We use this instead of `printf`. | void. |
-| `int str_equal(const char *first, const char *second)` | Compares two C strings. | `int`: 1 if equal, 0 otherwise. |
-| `void fatal_error(t_ps *ps)` | Prints `Error` on stderr, frees the state, exits with status 1. Used for memory failures. | void. Does not return, because it calls `exit`. |
+| P `int str_equal(const char *first, const char *second)` | Compares two C strings. | `int`: 1 if equal, 0 otherwise. |
+| J `void fatal_error(t_ps *ps)` | Prints `Error` on stderr, frees the state, exits with status 1. Used for memory failures. | void. Does not return, because it calls `exit`. |
 
 ---
-
-## 17. Verify
-
-Used throughout, not a single file.
-
-| Tool | Used for |
-|---|---|
-| `test.py` | An independent simulator. It replays the printed operations on its own model of the stacks and checks that a ends sorted and b ends empty. It does not trust the C logic. |
-| AddressSanitizer / UBSan | Catches memory errors and undefined behaviour at run time. |
-| `norminette` | Checks the mechanical Norm rules. |
-| Subject benchmark tiers | The operation-count targets for 100 and 500 numbers. |
