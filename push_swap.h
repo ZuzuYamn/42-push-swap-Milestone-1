@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 19:50:32 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 21:43:22 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 22:20:15 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,16 @@
 # include <unistd.h>
 # include <limits.h>
 # include "libft/libft.h"
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
 
+char	*get_next_line(int fd);
+char	*ft_strchr(const char *s, int c);
+size_t	ft_strlen(const char *str);
+char	*ft_nstrjoin(char *s1, char const *s2);
+char	*trim_buf(char *buf);
+char	*dup_from_index(char *buf, size_t start);
 enum e_op
 {
 	SA,

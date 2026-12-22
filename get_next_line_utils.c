@@ -6,11 +6,11 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 08:32:56 by pakiki            #+#    #+#             */
-/*   Updated: 2026/11/24 09:51:04 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 22:21:38 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "push_swap.h"
 
 size_t	ft_strlen(const char *str)
 {
@@ -42,7 +42,7 @@ char	*ft_strchr(const char *s, int c)
 	return (NULL);
 }
 
-char	*ft_strjoin(char *s1, char const *s2)
+char	*ft_nstrjoin(char *s1, char const *s2)
 {
 	char	*new_str;
 	int		j;

@@ -6,7 +6,7 @@
 #    By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/10 15:25:39 by pakiki            #+#    #+#              #
-#    Updated: 2026/12/22 22:13:35 by pakiki           ###   ########.fr        #
+#    Updated: 2026/12/22 22:19:32 by pakiki           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -65,8 +65,9 @@ BONUS_SRCS	= checker_bonus.c \
 			  select_helpers.c \
 			  stack.c \
 			  stack2.c \
-			  utils.c
-
+			  utils.c \
+			  get_next_line_utils.c \
+			  get_next_line.c
 OBJS		= $(SRCS:.c=.o)
 BONUS_OBJS	= $(BONUS_SRCS:.c=.o)
 

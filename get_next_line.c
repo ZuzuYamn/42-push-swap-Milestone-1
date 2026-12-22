@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/25 10:52:34 by pakiki            #+#    #+#             */
-/*   Updated: 2026/11/25 11:06:54 by pakiki           ###   ########.fr       */
+/*   Created: 2026/11/24 08:47:06 by pakiki            #+#    #+#             */
+/*   Updated: 2026/12/22 22:21:15 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line_bonus.h"
+#include "push_swap.h"
 
 static char	*read_until_nextline(int fd, char *buf)
 {
@@ -29,7 +29,7 @@ static char	*read_until_nextline(int fd, char *buf)
 		if (bytes == 0)
 			break ;
 		res[bytes] = '\0';
-		buf = ft_strjoin(buf, res);
+		buf = ft_nstrjoin(buf, res);
 		if (!buf)
 			return (free(res), NULL);
 		if (ft_strchr(res, '\n'))
@@ -75,22 +75,25 @@ static char	*check_line(char *buf)
 
 char	*get_next_line(int fd)
 {
-	static char	*buf[OPEN_MAX];
+	static char	*buf;
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= OPEN_MAX)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	buf[fd] = read_until_nextline(fd, buf[fd]);
-	if (!buf[fd])
-		return (NULL);
-	line = check_line(buf[fd]);
-	if (!line)
+	buf = read_until_nextline(fd, buf);
+	if (!buf)
 	{
-		free(buf[fd]);
-		buf[fd] = NULL;
+		buf = NULL;
 		return (NULL);
 	}
-	buf[fd] = trim_buf(buf[fd]);
+	line = check_line(buf);
+	if (!line)
+	{
+		free(buf);
+		buf = NULL;
+		return (NULL);
+	}
+	buf = trim_buf(buf);
 	return (line);
 }
 
@@ -98,94 +101,41 @@ char	*get_next_line(int fd)
 // #include <stdio.h>
 // #include <stdlib.h>
 // #include <unistd.h>
-// #include "get_next_line_bonus.h"
+// #include "get_next_line.h"
 
-// static void	close_fds(int *fds, int count)
-// {
-// 	int	i;
-
-// 	i = 0;
-// 	while (i < count)
-// 	{
-// 		if (fds[i] >= 0)
-// 			close(fds[i]);
-// 		i++;
-// 	}
-// }
-
-// static int	open_files(int argc, char **argv, int **out_fds)
-// {
-// 	int	*fds;
-// 	int	count;
-// 	int	i;
-
-// 	count = argc - 1;
-// 	fds = malloc(sizeof(int) * (size_t)count);
-// 	if (!fds)
-// 		return (-1);
-// 	i = 0;
-// 	while (i < count)
-// 	{
-// 		fds[i] = open(argv[i + 1], O_RDONLY);
-// 		if (fds[i] < 0)
-// 			perror(argv[i + 1]);
-// 		i++;
-// 	}
-// 	*out_fds = fds;
-// 	return (count);
-// }
-
-// static void	read_interleaved(int *fds, char **labels, int count)
+// static void	read_all_lines(int fd)
 // {
 // 	char	*line;
-// 	int		active;
-// 	int		i;
+// 	int		line_num;
 
-// 	active = 1;
-// 	while (active)
+// 	line_num = 1;
+// 	while (1)
 // 	{
-// 		active = 0;
-// 		i = 0;
-// 		while (i < count)
-// 		{
-// 			if (fds[i] >= 0)
-// 			{
-// 				line = get_next_line(fds[i]);
-// 				if (line)
-// 				{
-// 					printf("[%s | fd=%d]: %s", labels[i], fds[i], line);
-// 					free(line);
-// 					active = 1;
-// 				}
-// 			}
-// 			i++;
-// 		}
+// 		line = get_next_line(fd);
+// 		if (!line)
+// 			break ;
+// 		printf("Line %d: %s", line_num, line);
+// 		free(line);
+// 		line_num++;
 // 	}
 // }
 
 // int	main(int argc, char **argv)
 // {
-// 	int		*fds;
-// 	char	*line;
-// 	int		count;
+// 	int	fd;
 
 // 	if (argc == 1)
 // 	{
-// 		while (1)
-// 		{
-// 			line = get_next_line(0);
-// 			if (!line)
-// 				break ;
-// 			printf("[stdin | fd=0]: %s", line);
-// 			free(line);
-// 		}
+// 		read_all_lines(0);
 // 		return (0);
 // 	}
-// 	count = open_files(argc, argv, &fds);
-// 	if (count < 0)
+// 	fd = open(argv[1], O_RDONLY);
+// 	if (fd < 0)
+// 	{
+// 		perror("open");
 // 		return (1);
-// 	read_interleaved(fds, argv + 1, count);
-// 	close_fds(fds, count);
-// 	free(fds);
+// 	}
+// 	read_all_lines(fd);
+// 	close(fd);
 // 	return (0);
 // }
