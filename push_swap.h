@@ -122,6 +122,7 @@ char				*op_name(int op);
 int					is_space(char chr);
 int					read_number(const char **cursor, int *out);
 int					parse_string(const char *str, t_input *input);
+int					parse_args(int argc, char **argv, t_input *input);
 
 void				quick_sort_int(int *array, int low, int high);
 int					has_duplicate(int *sorted, int count);
