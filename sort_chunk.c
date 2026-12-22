@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:24:17 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/21 16:41:05 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 15:16:10 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,9 @@ static int	nearest_in_window(t_stack *stack, int limit)
 
 static void	push_phase(t_ps *ps, int offset)
 {
-	int pushed;
-	int pos;
-	int val;
+	int	pushed;
+	int	pos;
+	int	val;
 
 	pushed = 0;
 	while (ps->a.size > 0)
