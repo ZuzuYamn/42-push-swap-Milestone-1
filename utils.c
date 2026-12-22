@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 16:00:33 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/13 16:00:59 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 16:43:33 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,4 +17,14 @@ void	fatal_error(t_ps *ps)
 	ft_putsr_fd(2, "Error\n");
 	ps_free(ps);
 	exit(1);
+}
+
+int	str_equal(const char *first, const char *second)
+{
+	size_t	i;
+
+	i = 0;
+	while (first[i] && first[i] == second[i])
+		i++;
+	return (first[i] == second[i]);
 }
