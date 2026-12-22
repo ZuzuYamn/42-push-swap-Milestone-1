@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 13:27:50 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 14:34:46 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/22 15:16:51 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	is_top_location(int loc)
 
 int	peek(t_ps *ps, int loc)
 {
-	t_stack *stack;
+	t_stack	*stack;
 
 	if (is_a_location(loc))
 		stack = &ps->a;
@@ -32,7 +32,7 @@ int	peek(t_ps *ps, int loc)
 		stack = &ps->b;
 	if (!is_a_location(loc))
 		return (stack_at(stack, 0));
-	return (stack_at(stack, stack->size-1));
+	return (stack_at(stack, stack->size - 1));
 }
 
 void	move_to(t_ps *ps, int from, int to)
