@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:40:18 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 21:16:39 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 15:59:21 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	sort_chunk(t_ps *ps)
 {
 	int	offset;
 
-	offset = (int_sqrt(ps->a.size * 2)) / 3;
+	offset = (int_sqrt(ps->a.size) * 3) / 2;
 	if (offset < 1)
 		offset = 1;
 	push_phase(ps, offset);

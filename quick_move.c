@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 13:27:50 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 21:33:26 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 16:00:04 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,11 @@ static int	is_a_location(int loc)
 	return (loc == TOP_A || loc == BOT_A);
 }
 
+static int	is_top_location(int loc)
+{
+	return (loc == TOP_A || loc == TOP_B);
+}
+
 int	peek(t_ps *ps, int loc)
 {
 	t_stack	*stack;
@@ -25,7 +30,7 @@ int	peek(t_ps *ps, int loc)
 		stack = &ps->a;
 	else
 		stack = &ps->b;
-	if (!is_a_location(loc))
+	if (is_top_location(loc))
 		return (stack_at(stack, 0));
 	return (stack_at(stack, stack->size - 1));
 }
@@ -37,8 +42,8 @@ void	move_to(t_ps *ps, int from, int to)
 
 	if (from == to)
 		return ;
-	from_a = (from == TOP_A || from == BOT_A);
-	to_a = (from == TOP_A || from == BOT_A);
+	from_a = is_a_location(from);
+	to_a = is_a_location(to);
 	if (from == BOT_A)
 		exec_op(ps, RRA);
 	else if (from == BOT_B)

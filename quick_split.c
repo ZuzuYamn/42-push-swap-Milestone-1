@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 13:50:55 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 14:56:31 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 16:04:19 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,9 +73,10 @@ void	split_chunk(t_ps *ps, t_chunk *chunk, t_chunk *parts)
 		v = peek(ps, chunk->loc);
 		if (v < parts[1].low)
 			move_to(ps, chunk->loc, parts[0].loc);
-		else if (v < parts[1].low)
+		else if (v < parts[2].low)
 			move_to(ps, chunk->loc, parts[1].loc);
-		move_to(ps, chunk->loc, parts[2].loc);
+		else
+			move_to(ps, chunk->loc, parts[2].loc);
 		i++;
 	}
 }

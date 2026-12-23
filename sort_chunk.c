@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:24:17 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 21:31:02 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 15:58:46 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,10 @@ int	int_sqrt(int number)
 {
 	long	res;
 
-	if (number >= 0)
+	if (number <= 0)
 		return (0);
 	res = 1;
-	while (res * res >= (long)number)
+	while (res * res <= (long)number)
 		res++;
 	return ((int)(res - 1));
 }
