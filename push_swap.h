@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 19:50:32 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/23 15:22:20 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 15:55:47 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,5 +169,6 @@ void		put_str(int fd, const char *str);
 void		put_nbr(int fd, long number);
 int			str_equal(const char *first, const char *second);
 void		fatal_error(t_ps *ps);
+void		solve(t_ps *ps);
 
 #endif

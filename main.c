@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:43 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/22 21:44:08 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 15:54:00 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	main(int argc, char **argv)
 	if (!ps_init(&ps, &input))
 		return (error_exit(&input));
 	free(input.values);
-	sort_small(&ps);
+	solve(&ps);
 	print_ops(&ps);
 	if (ps.bench)
 		print_bench(&ps);

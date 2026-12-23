@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:17:53 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/23 15:31:59 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 15:53:26 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,13 @@ void	put_disorder(t_ps *ps)
 		scaled = 0;
 	else
 		scaled = (ps->inversions * 10000 + ps->pairs / 2) / ps->pairs;
+	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(scaled / 100, 2);
 	ft_putstr_fd(".", 2);
 	if (scaled % 100 < 10)
 		ft_putstr_fd("0", 2);
 	ft_putnbr_fd(scaled % 100, 2);
-	ft_putstr_fd("%", 2);
+	ft_putstr_fd("%\n", 2);
 }
 
 void	put_count(int op, long number, char *separator)

@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:57:54 by jyammine          #+#    #+#             */
-/*   Updated: 2026/12/22 21:30:31 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 15:48:34 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ int	parse_args(int argc, char **argv, t_input *input)
 	i = 1;
 	while (i < argc)
 	{
-		if (!is_flag(argv[1]) && !parse_string(argv[i], input))
+		if (!is_flag(argv[i]) && !parse_string(argv[i], input))
 			return (0);
 		i++;
 	}

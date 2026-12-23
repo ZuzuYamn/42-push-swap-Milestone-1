@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 14:06:03 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/21 14:45:15 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 15:50:07 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,9 @@ void	solve(t_ps *ps)
 	}
 	if (ps->algo == A_SELECT)
 		sort_select(ps);
-	else if (ps-> algo == A_CHUNK)
+	else if (ps->algo == A_CHUNK)
 		sort_chunk(ps);
-	else if (ps-> algo == A_LIS)
+	else if (ps->algo == A_LIS)
 		sort_lis(ps);
 	else
 		sort_quick(ps);
