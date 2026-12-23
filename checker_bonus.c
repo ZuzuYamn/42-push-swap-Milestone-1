@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:52:17 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 22:12:31 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 16:11:14 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,10 @@ static int	read_and_exec(t_ps *ps)
 		op = match_op(line);
 		free(line);
 		if (op < 0)
+		{
+			get_next_line(-1);
 			return (0);
+		}
 		exec_op(ps, op);
 		line = get_next_line(0);
 	}

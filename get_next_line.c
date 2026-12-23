@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 08:47:06 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 22:21:15 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 16:10:48 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,14 +78,17 @@ char	*get_next_line(int fd)
 	static char	*buf;
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
-	buf = read_until_nextline(fd, buf);
-	if (!buf)
+	if (fd < 0)
 	{
+		free(buf);
 		buf = NULL;
 		return (NULL);
 	}
+	if (BUFFER_SIZE <= 0)
+		return (NULL);
+	buf = read_until_nextline(fd, buf);
+	if (!buf)
+		return (NULL);
 	line = check_line(buf);
 	if (!line)
 	{
@@ -96,46 +99,3 @@ char	*get_next_line(int fd)
 	buf = trim_buf(buf);
 	return (line);
 }
-
-// #include <fcntl.h>
-// #include <stdio.h>
-// #include <stdlib.h>
-// #include <unistd.h>
-// #include "get_next_line.h"
-
-// static void	read_all_lines(int fd)
-// {
-// 	char	*line;
-// 	int		line_num;
-
-// 	line_num = 1;
-// 	while (1)
-// 	{
-// 		line = get_next_line(fd);
-// 		if (!line)
-// 			break ;
-// 		printf("Line %d: %s", line_num, line);
-// 		free(line);
-// 		line_num++;
-// 	}
-// }
-
-// int	main(int argc, char **argv)
-// {
-// 	int	fd;
-
-// 	if (argc == 1)
-// 	{
-// 		read_all_lines(0);
-// 		return (0);
-// 	}
-// 	fd = open(argv[1], O_RDONLY);
-// 	if (fd < 0)
-// 	{
-// 		perror("open");
-// 		return (1);
-// 	}
-// 	read_all_lines(fd);
-// 	close(fd);
-// 	return (0);
-// }
