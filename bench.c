@@ -6,7 +6,7 @@
 /*   By: pakiki <pakiki@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:17:53 by pakiki            #+#    #+#             */
-/*   Updated: 2026/12/22 21:32:14 by pakiki           ###   ########.fr       */
+/*   Updated: 2026/12/23 15:30:22 by pakiki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,11 @@ void	put_count(int op, long number, char *separator)
 
 static void	put_strategy(t_ps *ps)
 {
-	put_str(2, "[bench] strategy: ");
-	put_str(2, cls_name(ps->mode));
-	put_str(2, " / ");
-	put_str(2, big_o(ps->algo));
-	put_str(2, "\n");
+	ft_putstr_fd("[bench] strategy: ", 2);
+	ft_putstr_fd(cls_name(ps->mode), 2);
+	ft_putstr_fd(" / ", 2);
+	ft_putstr_fd(big_o(ps->algo), 2);
+	ft_putstr_fd("\n", 2);
 }
 
 static void	print_counts(long *counts)
@@ -51,7 +51,7 @@ static void	print_counts(long *counts)
 	char	*separator;
 
 	k = 0;
-	put_str(2, "[bench] ");
+	ft_putstr_fd("[bench] ", 2);
 	while (k < OP_COUNT)
 	{
 		separator = " ";
@@ -62,4 +62,30 @@ static void	print_counts(long *counts)
 		put_count(k, counts[k], separator);
 		k++;
 	}
+}
+
+void	print_bench(t_ps *ps)
+{
+	long	counts[OP_COUNT];
+	size_t	i;
+	int		k;
+
+	k = 0;
+	while (k < OP_COUNT)
+	{
+		counts[k] = 0;
+		k++;
+	}
+	i = 0;
+	while (i < ps->len)
+	{
+		counts[ps->history[i]]++;
+		i++;
+	}
+	put_disorder(ps);
+	put_strategy(ps);
+	ft_putstr_fd("[bench] total_ops: ", 2);
+	ft_putnbr_fd((long)ps->len, 2);
+	ft_putstr_fd("\n", 2);
+	print_counts(counts);
 }
