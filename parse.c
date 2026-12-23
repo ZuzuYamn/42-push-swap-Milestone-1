@@ -66,7 +66,7 @@ int	parse_args(int argc, char **argv, t_input *input)
 	if (!input->values)
 		return (0);
 	i = 1;
-	while (1 < argc)
+	while (i < argc)
 	{
 		if (!is_flag(argv[1]) && !parse_string(argv[i], input))
 			return (0);

@@ -35,3 +35,31 @@ void	put_count(int op, long number, char *separator)
 	ft_putnbr_fd(number, 2);
 	ft_putstr_fd(separator, 2);
 }
+
+static void	put_strategy(t_ps *ps)
+{
+	put_str(2, "[bench] strategy: ");
+	put_str(2, cls_name(ps->mode));
+	put_str(2, " / ");
+	put_str(2, big_o(ps->algo));
+	put_str(2, "\n");
+}
+
+static void	print_counts(long *counts)
+{
+	int		k;
+	char	*separator;
+
+	k = 0;
+	put_str(2, "[bench] ");
+	while (k < OP_COUNT)
+	{
+		separator = " ";
+		if (k == PB)
+			separator = "\n[bench] ";
+		if (k == RRR)
+			separator = "\n";
+		put_count(k, counts[k], separator);
+		k++;
+	}
+}

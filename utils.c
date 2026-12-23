@@ -28,3 +28,29 @@ int	str_equal(const char *first, const char *second)
 		i++;
 	return (first[i] == second[i]);
 }
+
+void	print_bench(t_ps *ps)
+{
+	long	counts[OP_COUNT];
+	size_t	i;
+	int		k;
+
+	k = 0;
+	while (k < OP_COUNT)
+	{
+		counts[k] = 0;
+		k++;
+	}
+	i = 0;
+	while (i < ps->len)
+	{
+		counts[ps->history[i]]++;
+		i++;
+	}
+	put_disorder(ps);
+	put_strategy(ps);
+	put_str(2, "[bench] total_ops: ");
+	put_nbr(2, (long)ps->len);
+	put_str(2, "\n");
+	print_counts(counts);
+}

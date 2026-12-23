@@ -205,8 +205,13 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker $
 
 ## Contributions
 
-* **pakiki:** Circular buffer setup & mutations, operation execution (`do_swap`, `do_push`, `op_name`), flag parsing, duplicate/rank helpers, `ps_init`/`ps_free`, buffered output, strategy dispatch, small sorter, chunk sort, 3-way quicksort, benchmark helpers, and bonus `checker`.
-* **jyammine:** Circular buffer access/rotations, operation logging & history optimization (`log_op`, fusion/cancellation), numeric & argument parsing, Hoare quicksort, Fenwick tree inversion counter, selection sort & helpers, LIS patience sorting & greedy insertion, and benchmark reporting.
+## Contributions
+
+## Contributions
+
+* **pakiki:** The stack setup and the basic push, swap and operation-printing helpers, the parsing of flags and characters (checking for flags and whitespace, reading signs, and printing the error message), the duplicate and rank checks, initialisation and cleanup of the program state, buffered output, strategy selection, the small sorter, chunk sort, the 3-way quick sort on two stacks, and the benchmark helpers.
+
+* **jyammine:** The stack reading, removal and rotation functions, executing rotations, operation logging with cancellation and fusion, the parsing of numbers and arguments (reading each number, handling multiple numbers in one argument, counting them, and scanning the arguments), Hoare quicksort, filling stack a at startup, the Fenwick tree inversion counter, selection sort, history shortening, the LIS insertion sort, and the bench report.
 
 ---
 
@@ -215,3 +220,8 @@ ARG=$(shuf -i 0-99 -n 100 | tr '\n' ' '); ./push_swap --bench $ARG | ./checker $
 * **Fenwick Tree (Binary Indexed Tree):** [CP-Algorithms — Fenwick Tree](https://cp-algorithms.com/data_structures/fenwick.html)
 * **Longest Increasing Subsequence (Patience Sorting):** [CP-Algorithms — Longest Increasing Subsequence](https://cp-algorithms.com/sequences/longest_increasing_subsequence.html)
 * **42 Norminette:** [42 School Norm Documentation](https://github.com/42School/norminette)
+
+---
+## AI Usage
+
+AI tools were used to help create the visual simulator (`simulator_easy.html`), which lets you step through the operations on a graphical view of the two stacks. The sorting algorithms, parsing, and the rest of the C code were written by the team.
